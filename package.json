@@ -1,0 +1,35 @@
+{
+  "name": "outlook-fwd",
+  "version": "2.0.0",
+  "description": "Playwright-driven manual and automated Outlook Web mail forwarding utility",
+  "main": "forward.js",
+  "bin": {
+    "outlook-fwd": "./forward.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node forward.js",
+    "login": "node forward.js login",
+    "once": "node forward.js once",
+    "dry": "node forward.js dry",
+    "seed": "node forward.js seed",
+    "loop": "node forward.js loop",
+    "auto": "node forward.js auto",
+    "test": "node --test"
+  },
+  "keywords": [
+    "outlook",
+    "owa",
+    "email",
+    "forward",
+    "playwright",
+    "automation"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+config.js
+.env
+.env.*
+data/
+
+# Legacy runtime paths
+edge-owa-profile/
+_explore/
+sqlite-tmp/
+sqlite3.exe
+forwarded.json
+forward.log
+forward.log.*
+forward.lock
+alert.html
