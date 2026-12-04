@@ -47,12 +47,14 @@ if ($Install) {
     Write-Warning "config.js not found in $PSScriptRoot. Copy config.example.js to config.js and set TARGET before running scheduled mode."
   }
 
+  $currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+
   $action = New-ScheduledTaskAction `
     -Execute 'wscript.exe' `
     -Argument "//B `"$vbsPath`"" `
     -WorkingDirectory $PSScriptRoot
 
-  $trigger = New-ScheduledTaskTrigger -AtLogOn
+  $trigger = New-ScheduledTaskTrigger -AtLogOn -User $currentUser
   $trigger.Delay = 'PT1M'
   $rep = (New-ScheduledTaskTrigger -Once -At (Get-Date) `
     -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes)).Repetition
@@ -66,7 +68,7 @@ if ($Install) {
     -StartWhenAvailable
 
   $principal = New-ScheduledTaskPrincipal `
-    -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) `
+    -UserId $currentUser `
     -LogonType Interactive `
     -RunLevel Limited
 
